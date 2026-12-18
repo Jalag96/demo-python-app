@@ -6,8 +6,8 @@ on:
 
 env:
   IMAGE_REGISTRY: quay.io
-  IMAGE_NAME: kurs/demo-python-app
-  CONFIG_REPO: jonasbjork/demo-python-app-config
+  IMAGE_NAME: jalag004/demo-python-app
+  CONFIG_REPO: Jalag96/demo-python-app-config
 
 jobs:
   build-and-push:
