@@ -24,8 +24,8 @@ jobs:
       uses: docker/login-action@v3
       with:
         registry: ${{ env.IMAGE_REGISTRY }}
-        username: ${{ secrets.QUAY_USERNAME }}
-        password: ${{ secrets.QUAY_PASSWORD }}
+        username: ${{ secrets.jalag004 }}
+        password: ${{ secrets.N2QWM3SMMIQ2XNP86OCPSQ65ZLBF8RNITUPM3HY4L4O67TVLU37SIWRHNDEAGFIN }}
         
     - name: Generate image tag
       id: image-tag
