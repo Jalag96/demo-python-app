@@ -47,12 +47,15 @@ jobs:
         build-args: |
           APP_VERSION=${{ steps.image-tag.outputs.tag }}
 
+    
     - name: Update Kubernetes manifests
+      env:
+        GIT_TOKEN: ${{ secrets.GIT_TOKEN }}
       run: |
         git config --global user.name "GitHub Actions"
         git config --global user.email "actions@github.com"
 
-        git clone https://${{ secrets.GIT_TOKEN }}@github.com/${{ env.CONFIG_REPO }}.git config-repo
+        git clone https://x-access-token:${GIT_TOKEN}@github.com/${{ env.CONFIG_REPO }}.git config-repo
         cd config-repo
 
         sed -i "s|image: .*demo-python-app:.*|image: ${{ env.IMAGE_REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.image-tag.outputs.tag }}|" k8s/deployment.yaml
@@ -61,3 +64,4 @@ jobs:
         git add k8s/deployment.yaml
         git commit -m "Update image to ${{ steps.image-tag.outputs.tag }}"
         git push origin main
+
